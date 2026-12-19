@@ -396,6 +396,11 @@ power:{art:"plug",cause:"مزود طاقة أو شاحن أو زر تشغيل أ
 diag:["تحقق من الكهرباء والكابل ومفتاح مزود الطاقة.","لاحظ أي لمبة أو صوت مروحة لحظة الضغط.","افصل كل الأجهزة الخارجية وجرّب."],
 fix:["جرّب شاحنًا أو مزود طاقة معروف السلامة.","فرّغ الشحنة: افصل الكهرباء واضغط زر التشغيل 20 ثانية.","أعد تثبيت الرام وكارت الشاشة.","لو لا حياة أبدًا، الفحص عند فني بمزود بديل."],
 verify:"يقلع الجهاز بثبات كل مرة دون فصل مفاجئ.",note:"رائحة احتراق أو شرر تعني افصل الكهرباء فورًا ولا تعيد المحاولة."},
+noPost:{art:"keyboard",cause:"تهنيجة باور أو BIOS تمنع اكتمال الإقلاع POST، أو رام غير قارية، أو توصيلة بطارية جديدة أو توافقها. لمبة Caps Lock الميتة تعني أن المشكلة قبل الشاشة أصلًا.",
+diag:["دوس Caps Lock كذا مرة: لو اللمبة مش بتنور وتطفي، الجهاز مش مكمل POST والشك في تهنيجة باور أو BIOS أو رام، مش الشاشة.","وصّل HDMI على شاشة خارجية: صورة بره تعني عيب شاشة اللابتوب أو فلاتتها، ومفيش صورة تأكيد إنه مش بيقلع.","لو البطارية متغيرة قريب، افتكر أن توصيلة البطارية الجديدة أو توافقها من المشتبهين لو اتكررت الحالة."],
+fix:["دوس زر التشغيل مطوّلًا لحد ما المروحة تقف خالص، وبعدين افصل الشاحن وكل حاجة USB.","دوس زر التشغيل 30 ثانية وانت فاصل كل حاجة لتفريغ الشحنة (Hard Power Reset).","وصّل الشاحن بس وشغّل الجهاز، واستنى دقيقة كاملة قبل الحكم عليه.","لو لسه الشاشة سوداء وCaps Lock ميت، افصل الكهرباء والبطارية الداخلية، وفك الرام ونضّف أسنانها وركّبها، ولو رامتين جرّب واحدة واحدة.","لو اتكررت بعد تركيب بطارية جديدة، جرّب التشغيل على الشاحن من غير بطارية لعزلها، وراجع توصيلتها وتوافقها والضمان قبل أي فك أعمق."],
+verify:"الشاشة تفتح بصورة طبيعية، ولمبة Caps Lock تستجيب مع كل دوسة، والجهاز يكمل إقلاعه للويندوز.",
+note:"قرّب كشاف الموبايل من الشاشة وهي شغالة: لو شفت صورة خفيفة أوي يبقى عيب إضاءة خلفية Backlight، ودي حالة تانية غير تهنيجة POST."},
 bios:{art:"bios",cause:"إعداد إقلاع خاطئ أو بطارية CMOS فارغة أو قرص إقلاع غير مكتشف.",
 diag:["ادخل إعدادات BIOS ولاحظ هل القرص ظاهر.","تحقق من ترتيب الإقلاع ووضع UEFI.","لاحظ هل تُنسى الإعدادات بعد فصل الكهرباء."],
 fix:["اختر قرص الويندوز أول إقلاع في وضع UEFI.","استبدل بطارية CMOS إن نُسيت الإعدادات.","أعد ضبط BIOS للافتراضي ثم اضبط الإقلاع فقط.","حدّث BIOS بحذر شديد إن لزم وبكهرباء مستقرة."],
@@ -835,7 +840,8 @@ hw:[
 ["رام جديدة لا تعمل","بعد تركيب رام جديدة الجهاز لا يقلع.","ram","","mdsched.exe"],
 ["كارت شاشة جديد شاشة سوداء","بعد تركيب كارت جديد لا صورة إطلاقًا.","display","","devmgmt.msc"],
 ["هارد جديد لا يظهر في الويندوز","قرص جديد غير مهيأ ولا حرف له.","storage","diskmgmt.msc","diskmgmt.msc"],
-["الجهاز يقلع ببطء من BIOS","شعار الشركة يبقى دقائق قبل الويندوز.","bios","","msconfig"]
+["الجهاز يقلع ببطء من BIOS","شعار الشركة يبقى دقائق قبل الويندوز.","bios","","msconfig"],
+["المروحة شغالة والشاشة سوداء وCaps Lock مش بينور","اللابتوب بياخد باور والمروحة بتلف، لكن الشاشة سوداء (ممكن خط رفيع من تحت) ولمبة Caps Lock مش بتستجيب.","noPost","",""]
 ],
 pr:[
 ["الطابعة غير متصلة Offline","تظهر الطابعة Offline رغم أنها تعمل ومضاءة.","printerOff","services.msc","net stop spooler & net start spooler"],
@@ -1423,7 +1429,7 @@ function heroShotFor(f){
  explorer:"explorer",search:"search-index",time:"time",profile:"signin",driver:"devmgmt",activation:"activation",
  store:"store",security:"security",sleep:"power",bluetooth:"bluetooth",display:"display",input:"keyboard",
  camera:"privacy-camera",mic:"privacy-mic",battery:"battery",heat:"cpu-fan",ram:"ram",storage:"ssd",power:"desktop",
- bios:"bios",printerOff:"printers",printerJam:"printer-photo",printerQuality:"printer-photo",spooler:"printqueue",
+ bios:"bios",noPost:"keyboard",printerOff:"printers",printerJam:"printer-photo",printerQuality:"printer-photo",spooler:"printqueue",
  wifi:"wifi",noInternet:"router",dns:"browser",ipconflict:"network",vpn:"network",share:"explorer",slowNet:"network",
  ethernet:"ethernet-cable",account:"signin",outlook:"outlook",emailSend:"outlook",mfa:"signin",domain:"accounts",
  gpo:"settings",onedrive:"onedrive",office:"word",excel:"excel",pdf:"explorer",browser:"browser",
@@ -1530,6 +1536,17 @@ function stepShotForRaw(t,f,phase){
   return R("winbox-interfaces");
  }
  /* ===== ويندوز وبرامج وهاردوير ===== */
+ if(kind==="noPost"){
+  if(has("الرام"))return R("ram","افصل الكهرباء والبطارية الداخلية الأول، وبعدين فك الرام ونضّف أسنانها وركّبها، وجرّب شريحة واحدة كل مرة");
+  if(has("Caps Lock"))return R("keyboard","دوس Caps Lock كذا مرة وبص على لمبتها: بتنور وتطفي مع كل دوسة ولا ميتة؟","none");
+  if(has("HDMI"))return R("display","وصّل HDMI على شاشة خارجية: صورة بره تعني عيب شاشة اللابتوب أو فلاتتها، ومفيش صورة يعني الجهاز مش بيقلع","none");
+  if(has("من غير بطارية"))return R("battery","جرّب التشغيل على الشاحن من غير بطارية لعزلها، وراجع توصيلة البطارية الجديدة وتوافقها والضمان","none");
+  if(has("البطارية متغيرة قريب"))return R("battery","لو البطارية متغيرة قريب، توصيلتها أو توافقها من المشتبهين لو الحالة اتكررت","none");
+  if(has("المروحة تقف"))return R("desktop","دوس زر التشغيل مطوّلًا لحد ما المروحة تقف خالص، وبعدين افصل الشاحن وكل حاجة USB","none");
+  if(has("30 ثانية"))return R("desktop","وانت فاصل الشاحن وكل حاجة، دوس زر التشغيل 30 ثانية لتفريغ الشحنة (Hard Power Reset)","none");
+  if(has("الشاحن بس"))return R("desktop","وصّل الشاحن بس وشغّل الجهاز، واستنى دقيقة كاملة قبل الحكم عليه","none");
+  return R("keyboard",null,"none");
+ }
  if(has("Startup apps"))return R("taskmgr-startup");
  if(has("Outlook")&&has("Safe Mode"))return R("outlook","شغّل Outlook بـ outlook.exe /safe من غير Add-ins للاختبار");
  if(has("Safe Mode"))return R("safe-mode","من Settings › System › Recovery › Advanced startup ادخل Safe Mode واحذف آخر تعريف أو برنامج");
@@ -1628,7 +1645,7 @@ function stepShotForRaw(t,f,phase){
  if(has("Restart","إعادة تشغيل كاملة"))return R("startmenu");
  if(has("Storage","مساحة","قرص النظام","جيجا فارغة"))return R("storage");
  if(has("Settings"))return R("settings");
- const fb={update:"update",bsod:"bsod",slow:"taskmgr",disk:"storage",sound:"sound",usb:"usb",appcrash:"app-error",explorer:"explorer",search:"search-index",time:"time",profile:"signin",driver:"devmgmt",activation:"activation",store:"store",security:"security",sleep:"power",bluetooth:"bluetooth",display:"display",input:"keyboard",camera:"privacy-camera",mic:"privacy-mic",battery:"battery",heat:"cpu-fan",ram:"ram",storage:"ssd",power:"desktop",bios:"bios",printerOff:"printers",printerJam:"printer-photo",printerQuality:"printer-photo",spooler:"printqueue",wifi:"wifi",noInternet:"router",dns:"browser",ipconflict:"network",vpn:"network",share:"explorer",slowNet:"network",ethernet:"ethernet-cable",account:"signin",outlook:"outlook",emailSend:"outlook",mfa:"signin",domain:"accounts",gpo:"settings",onedrive:"onedrive",office:"word",excel:"excel",pdf:"explorer",browser:"browser",permission:"app-error",backup:"explorer",generic:"settings"};
+ const fb={update:"update",bsod:"bsod",slow:"taskmgr",disk:"storage",sound:"sound",usb:"usb",appcrash:"app-error",explorer:"explorer",search:"search-index",time:"time",profile:"signin",driver:"devmgmt",activation:"activation",store:"store",security:"security",sleep:"power",bluetooth:"bluetooth",display:"display",input:"keyboard",camera:"privacy-camera",mic:"privacy-mic",battery:"battery",heat:"cpu-fan",ram:"ram",storage:"ssd",power:"desktop",bios:"bios",noPost:"keyboard",printerOff:"printers",printerJam:"printer-photo",printerQuality:"printer-photo",spooler:"printqueue",wifi:"wifi",noInternet:"router",dns:"browser",ipconflict:"network",vpn:"network",share:"explorer",slowNet:"network",ethernet:"ethernet-cable",account:"signin",outlook:"outlook",emailSend:"outlook",mfa:"signin",domain:"accounts",gpo:"settings",onedrive:"onedrive",office:"word",excel:"excel",pdf:"explorer",browser:"browser",permission:"app-error",backup:"explorer",generic:"settings"};
  return R(fb[kind]||heroShotFor(f));
 }
 /* كابشنات دقيقة لكل خطوة: الصورة صح، والكابشن يشرح نفس الخطوة */
@@ -1934,7 +1951,7 @@ office:"اوفيس وورد التطبيقات المثبته اصلاح",pdf:"p
 input:"كيبورد ماوس لوحه مفاتيح لغه تخطيط امكانيه الوصول",mfa:"مصادقه تحقق هاتف",domain:"مجال دومين",gpo:"سياسات مجال",
 onedrive:"مزامنه سحابه",backup:"نسخ احتياطي",permission:"صلاحيات رفض الوصول خصائص الامان ملكيه",security:"حمايه فيروس امن ويندوز windows security",
 store:"متجر مايكروسوفت microsoft store",activation:"تنشيط مفتاح",time:"وقت ساعه تاريخ منطقه زمنيه",search:"بحث فهرسه خيارات الفهرسه indexing",disk:"مساحه قرص تخزين تنظيف القرص سله المحذوفات",
-heat:"حراره مروحه سخونيه",ram:"رام ذاكره",storage:"هارد قرص",power:"كهرباء شاحن تشغيل",bios:"اقلاع bios",
+heat:"حراره مروحه سخونيه",ram:"رام ذاكره",storage:"هارد قرص",power:"كهرباء شاحن تشغيل",bios:"اقلاع bios",noPost:"شاشه سوداء مروحه كابس لوك caps lock post اقلاع باور بطاريه رام خط رفيع",
 vpn:"vpn",share:"مشاركه شبكه جدار الحمايه اكتشاف الشبكه",ethernet:"كابل شبكه اداره الاجهزه",slowNet:"نت بطيء سرعه",ipconflict:"تعارض عنوان ip",
 sleep:"نوم استيقاظ خطط الطاقه power options",driver:"تعريف اداره الاجهزه device manager",profile:"ملف تعريف حساب سطح المكتب ملف مؤقت",explorer:"مستكشف ملفات سطح مكتب اداره المهام قائمه يمين",
 appcrash:"برنامج يغلق انهيار عارض الاحداث التطبيقات المثبته",mtWinbox:"ميكروتيك winbox دخول",mtNoNet:"ميكروتيك نت فاصل انترنت",mtDhcp:"ميكروتيك dhcp توزيع عناوين",
